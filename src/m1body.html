@@ -1,0 +1,126 @@
+<header class="mast"><div class="frame"><a class="brand" href="#lista"><svg viewBox="0 0 42 39" width="34" height="32" aria-hidden="true"><rect x="3" y="12" width="16" height="22" rx="3" transform="rotate(-16 11 23)" fill="#accfc1" stroke="#1b433c" stroke-width="1.6"/><rect x="12" y="6" width="16" height="24" rx="3" fill="#e9ac78" stroke="#1b433c" stroke-width="1.6"/><rect x="22" y="3" width="16" height="24" rx="3" transform="rotate(10 30 15)" fill="#325c50" stroke="#1b433c" stroke-width="1.6"/></svg>Matematikafüzet</a><span class="mod">Kombinatorika · 1. modul · középszint</span></div></header>
+<div class="frame">
+<div class="hero"><div><div class="eyebrow"><i></i>Kombinatorika · 1. modul</div><h1>Rendszerezett számolás</h1><p>Felsorolni bárki tud. De honnan tudod, hogy semmit sem hagytál ki, és semmit sem számoltál kétszer?</p></div><div>{{HERO}}</div></div>
+<div class="layout">
+<aside class="side"><h2>Fejezetek</h2><nav aria-label="Fejezetek">
+<a href="#lista"><span class="n">1</span>Felsorolás</a>
+<a href="#tablazat"><span class="n">2</span>Táblázat</a>
+<a href="#fa"><span class="n">3</span>Fadiagram</a>
+<a href="#szorzas"><span class="n">4</span>Szorzási elv</a>
+<a href="#osszeadas"><span class="n">5</span>Összeadási elv</a>
+<a href="#peldak"><span class="n">6</span>Mintapéldák</a>
+<a href="#hibak"><span class="n">7</span>Hibakereső</a>
+<a href="#gyakorlas"><span class="n">8</span>Gyakorlás</a>
+<a href="#proba"><span class="n">9</span>Tudáspróba</a>
+</nav><div class="prog"><span>Kész fejezetek</span><b id="progText">0 / 9</b></div><div class="track"><i id="progFill"></i></div></aside>
+<main>
+<noscript><p class="note warm">A kísérletekhez és az ellenőrzéshez kapcsold be a JavaScriptet. A szöveg, a mintapéldák és a megoldások nélküle is olvashatók.</p></noscript>
+
+<section class="lesson" id="lista">
+<div class="kicker"><i></i>1. fejezet</div><h2>Felsorolás, de rendszerben</h2>
+<p class="lead">A kombinatorika arra a kérdésre válaszol, hogy <b>hányféle</b> van valamiből. A legősibb módszer a felsorolás. Akkor megbízható, ha van benne rend.</p>
+<div class="note lav" id="warm"><h4>Mielőtt belevágsz: tippelj!</h4><p>Nem kell tudnod a választ. A tippedet megőrzöm, és a megfelelő helyen összevetheted a valósággal.</p>
+<div class="row"><label for="g0">100 Ft hányféleképpen fizethető ki 50, 20 és 10 forintosokkal?</label><input type="text" id="g0" inputmode="numeric" size="5" class="guess"></div>
+<div class="row"><label for="g1">Két kockával hányféle dobás ad 7-es összeget?</label><input type="text" id="g1" inputmode="numeric" size="5" class="guess"></div>
+<div class="row"><label for="g2">Hat ember koccint, mindenki mindenkivel. Hány koccintás?</label><input type="text" id="g2" inputmode="numeric" size="5" class="guess"></div></div>
+
+<div class="card"><div class="cap"><span>Érmelabor</span><em>Próbáld ki</em></div><div class="body"><h3>Fizess ki 100 forintot minden lehetséges módon!</h3><p>Kattints az érmékre. Ha a tálcán pontosan 100 Ft van, mentsd el. Csak az számít, melyik érméből hány darab van.</p>
+<div class="row" id="coinBtns"><button type="button" class="coin c50" data-v="50">50</button><button type="button" class="coin c20" data-v="20">20</button><button type="button" class="coin c10" data-v="10">10</button></div>
+<div class="tray" id="tray"></div>
+<div class="row"><button type="button" class="btn primary" id="coinSave">Mentés a gyűjteménybe</button><button type="button" class="btn" id="coinClear">Tálca ürítése</button><button type="button" class="btn warm" id="coinSystem">Mutasd a rendszert</button></div>
+<p class="msg" id="coinMsg" aria-live="polite"></p>
+<p><b>Gyűjteményed: <span id="coinCount">0</span> / 10</b></p><div class="chips" id="coinList"></div>
+<div id="coinTable" hidden></div></div></div>
+
+<h3>Három kérdés minden számolás előtt</h3>
+<div class="note"><ol class="steps"><li><b>Mi egy eset?</b> Egy érmekupac, egy öltözék, egy sorrend? Írj le egyet-kettőt példaként.</li><li><b>Mikor különbözik két eset?</b> Számít a sorrend? Az 50 + 20 és a 20 + 50 egy vagy két eset?</li><li><b>Mi a tilos, és mi a megengedett?</b> Ismétlődhet-e? Van-e kikötés, például „legalább egy”?</li></ol></div>
+<p>A jó felsorolásnak van egy <b>sorvezetője</b>. Három bevált fajtája: haladj a <b>legnagyobb elem darabszáma</b> szerint, haladj <b>ábécérendben</b> (számoknál növekvő sorrendben), vagy <b>rögzítsd az első elemet</b>, és csak a többit változtasd.</p>
+
+<div class="card"><div class="cap"><span>Detektívjáték</span><em>Keresd a kakukktojást</em></div><div class="body"><p>Az A, B, C, D, E diákok közül kétfős ügyeletes párt választunk. Valaki sebtében leírt tíz párt, de egy pár kétszer szerepel, ezért egy hiányzik. <b>Kattints a két egyforma párra!</b></p>
+<div class="pairs" id="pairs"></div><p class="msg" id="pairMsg" aria-live="polite"></p>
+<div id="pairFix" hidden><p>Rendszerben nem történhetett volna meg: minden betű mellé csak a <b>nála későbbieket</b> írjuk.</p><p class="eq">AB AC AD AE · BC BD BE · CD CE · DE<br>4 + 3 + 2 + 1 = 10</p></div></div></div>
+</section>
+
+<section class="lesson" id="tablazat">
+<div class="kicker"><i></i>2. fejezet</div><h2>Táblázat: két döntés, egy rács</h2>
+<p class="lead">Ha egy eset két adatból áll, a táblázat minden lehetőségnek pontosan egy mezőt ad. Semmi nem marad ki, és semmi nem ismétlődik.</p>
+<div class="card"><div class="cap"><span>Kockalabor</span><em>Tippelj, aztán nézd meg</em></div><div class="body"><h3>Egy piros és egy kék kocka</h3><p>A sor a piros, az oszlop a kék kocka eredménye. Válassz feltételt, és <b>mielőtt megnyomod</b>, becsüld meg a mezők számát!</p>
+<div class="row" id="diceBtns"></div><div class="dice" id="dice"></div><p class="msg" id="diceMsg" aria-live="polite"></p><p id="guess1" class="msg"></p></div></div>
+<div class="note warm"><h4>Gyakori csapda</h4><p>A (2; 5) és az (5; 2) <b>két különböző</b> dobás. Akkor is, ha a két kocka egyforma színű: a két tárgy attól még kettő. Ha csak a számpárt néznéd, 21 eset lenne, de ezek nem egyformán valószínűek.</p></div>
+
+<h3>Ha mindent kétszer számoltál: felezz!</h3>
+<p>Koccintásnál az „Anna–Bence” és a „Bence–Anna” ugyanaz. A táblázatból ilyenkor az átló kiesik (senki sem koccint magával), és a maradék fele felesleges.</p>
+<div class="card"><div class="cap"><span>Koccintó rács</span><em>Csúszka</em></div><div class="body"><div class="slider"><label for="hsN">Létszám:</label><input type="range" id="hsN" min="2" max="10" value="6"><output id="hsOut">6</output></div><div class="tablewrap"><div id="hsGrid"></div></div><p class="eq" id="hsEq"></p><p id="guess2" class="msg"></p></div></div>
+<div class="note"><h4>Szabály</h4><p>n ember, mindenki mindenkivel egyszer: <b>n · (n − 1) / 2</b> találkozás. Ugyanez adja meg, hány szakasz köt össze n pontot.</p></div>
+
+<div class="card"><div class="cap"><span>Átlószámláló</span><em>Érettségi kedvenc</em></div><div class="body"><p>Egy konvex n-szög egy csúcsából önmagába és a két szomszédjába nem húzható átló. Kattints egy csúcsra!</p><div class="slider"><label for="pgN">Csúcsok száma:</label><input type="range" id="pgN" min="4" max="13" value="7"><output id="pgOut">7</output></div><svg id="poly" class="fig" viewBox="0 0 300 300" style="width:340px" role="img" aria-label="Sokszög átlói"></svg><p class="eq" id="pgEq"></p></div></div>
+<details class="adv"><summary><span>Miért ugyanaz n(n − 1)/2 és 1 + 2 + … + (n − 1)?</span></summary><div><p>Állítsd sorba az embereket. Az első n − 1 emberrel koccint, a második már csak n − 2 újjal, és így tovább. Így az összeg (n − 1) + (n − 2) + … + 1. Ha az összeget fordított sorrendben is aláírod, és oszloponként összeadod, n − 1 darab n-et kapsz. Ez a keresett összeg kétszerese.</p></div></details>
+</section>
+
+<section class="lesson" id="fa">
+<div class="kicker"><i></i>3. fejezet</div><h2>Fadiagram: döntés döntés után</h2>
+<p class="lead">Ha kettőnél több döntés követi egymást, a táblázat kevés. A fa minden döntést egy elágazással mutat, és <b>minden levél egy eset</b>.</p>
+<div class="card"><div class="cap"><span>Növekvő fa</span><em>Animáció</em></div><div class="body"><div class="row" id="treeBtns"></div><p id="treeTask"></p><div class="treebox"><svg id="tree" class="tree" role="img" aria-label="Fadiagram"></svg></div><div class="row"><button type="button" class="btn primary" id="treeNext">Következő szint</button><button type="button" class="btn" id="treeAll">Teljes fa</button><button type="button" class="btn" id="treeReset">Elölről</button></div><p class="msg" id="treeMsg" aria-live="polite"></p></div></div>
+<div class="two"><div class="note"><h4>Szabályos fa</h4><p>Egy szinten minden pontból ugyanannyi ág indul. Ilyenkor a levelek száma <b>szorzással</b> megkapható.</p></div><div class="note warm"><h4>Szabálytalan fa</h4><p>Az ágak különböző hosszúak vagy eltérő számban ágaznak. Ilyenkor a leveleket <b>össze kell számolni</b>.</p></div></div>
+<div class="note lav"><h4>Stratégia: a legkötöttebb helyet töltsd be először</h4><p>Próbáld ki a fenti „Páratlan számok” két változatát. Ugyanaz a 12 szám, de az egyik sorrendben a fa szabálytalan, a másikban szabályos.</p></div>
+</section>
+
+<section class="lesson" id="szorzas">
+<div class="kicker"><i></i>4. fejezet</div><h2>A szorzási elv</h2>
+<p class="lead">Ha a fa szabályos, nem kell megrajzolni. Elég tudni, hogy az egyes szinteken hány ág indul.</p>
+<div class="note"><h4>Szorzási elv</h4><p>Ha az első döntésnek <b>a</b> kimenetele van, és <b>mindegyik után</b> pontosan <b>b</b> folytatás lehetséges, akkor a két döntés együtt <b>a · b</b> esetet ad. Több döntésnél tovább szorzunk. A folytatások <b>személye</b> eltérhet, a <b>számuk</b> nem.</p></div>
+<div class="card"><div class="cap"><span>Öltöztető</span><em>Kísérlet</em></div><div class="body"><div class="dress"><div><svg id="man" viewBox="0 0 80 120" style="width:100%" role="img" aria-label="A kiválasztott öltözék"></svg></div><div><div class="swatches" id="swShirt"><b>Póló</b></div><div class="swatches row" id="swPants"><b>Nadrág</b></div><div class="swatches row" id="swShoe"><b>Cipő</b></div><div class="row"><button type="button" class="btn warm" id="ban" aria-pressed="false">Tilalom: piros póló + zöld nadrág soha</button></div></div></div>
+<p class="eq" id="outEq"></p><div class="gallery" id="gallery"></div><p class="msg" id="banMsg"></p></div></div>
+<h3>A helyek módszere</h3>
+<p>Rajzolj annyi négyzetet, ahány döntés van, és írd bele a lehetőségek számát. Példa: hány olyan háromjegyű szám van, amelyben nincs 0 számjegy, és az utolsó két jegy különbözik?</p>
+{{MENU_SLOTS}}
+<p>Az első helyre 9, a másodikra 9 (ismétlődhet az elsővel), a harmadikra 8 jegy kerülhet, mert a közvetlen szomszédját nem ismételheti: <b>9 · 9 · 8 = 648</b>.</p>
+<details class="adv"><summary><span>A szorzási elv bizonyítása</span></summary><div><p><b>Két döntésre:</b> csoportosítsuk az eseteket az első döntés szerint. Az a darab csoport diszjunkt, és mindegyikben b eset van. Az összes eset b + b + … + b (a tag), azaz a · b.</p><p><b>k döntésre (teljes indukció):</b> tegyük fel, hogy k döntés a₁ · a₂ · … · a<sub>k</sub> esetet ad. Ezt a k döntést tekintsük egyetlen „összetett” döntésnek. A (k + 1)-edik döntéssel a kétdöntéses eset szerint az esetek száma (a₁ · … · a<sub>k</sub>) · a<sub>k+1</sub>.</p></div></details>
+</section>
+
+<section class="lesson" id="osszeadas">
+<div class="kicker"><i></i>5. fejezet</div><h2>Az összeadási elv</h2>
+<p class="lead">Van, amikor nem egymás után döntünk, hanem az esetek <b>külön csoportokba</b> esnek.</p>
+<div class="note"><h4>Összeadási elv</h4><p>Ha az eseteket olyan csoportokra bontod, amelyek <b>nem fedik át egymást</b>, és együtt <b>mindent lefednek</b>, akkor az összes eset a csoportok darabszámának <b>összege</b>. Ha két csoport átfed, a közös részt egyszer le kell vonni: <b>|A vagy B| = |A| + |B| − |A és B|</b>.</p></div>
+<div class="card"><div class="cap"><span>Számrács 1–49</span><em>Halmazok színesben</em></div><div class="body"><p>Jelöld ki, mit keresel. <span class="chip" style="background:#f4c08f">csak 2-vel osztható</span> <span class="chip" style="background:#b9cfe6">csak 3-mal</span> <span class="chip" style="background:#c3b2e0">mindkettővel</span></p><div class="row" id="setBtns"></div><div class="grid49" id="grid49"></div><p class="eq" id="setEq"></p><p class="msg" id="setMsg"></p></div></div>
+<h3>„És” vagy „vagy”?</h3>
+<div class="tablewrap"><table><tr><th>A gondolatmenetben</th><th>Művelet</th><th>Példa</th></tr><tr><td>levest választok, <b>és utána</b> főételt</td><td>szorzás</td><td>3 · 4</td></tr><tr><td>levest választok, <b>vagy</b> (helyette) desszertet</td><td>összeadás</td><td>3 + 2</td></tr><tr><td>B-n át megyek (két szakasz), <b>vagy</b> D-n át</td><td>esetenként szorzás, a végén összeadás</td><td>3 · 4 + 2 · 5</td></tr></table></div>
+<p>A szó magában nem elég: mindig azt kérdezd, hogy a két dolog <b>egyszerre megtörténik-e</b> egy esetben.</p>
+
+<div class="card"><div class="cap"><span>Színezőlabor</span><em>Itt a szorzás egyedül kevés</em></div><div class="body"><h3>Fesd ki a kört 3 színnel!</h3><p>Kattints a cikkekre a színváltáshoz (P = piros, S = sárga, Z = zöld). A <b>szomszédos</b> cikkek színe térjen el. A kör nem forgatható: a számozás rögzített. Hány különböző festést találsz?</p>
+<svg class="disc" id="disc" viewBox="0 0 200 200" role="group" aria-label="Négy körcikk"></svg>
+<div class="row"><button type="button" class="btn primary" id="discSave">Festés mentése</button><button type="button" class="btn warm" id="discAll">Mutasd mindet esetekre bontva</button></div>
+<p class="msg" id="discMsg" aria-live="polite"></p><p><b>Találataid: <span id="discCount">0</span> / 18</b></p><div class="minidiscs" id="discList"></div><div id="discCases" hidden></div></div></div>
+<details class="adv"><summary><span>Körszínezés n cikkre</span></summary><div><p>Ha n cikkből álló kört k színnel festünk úgy, hogy a szomszédok eltérjenek (n ≥ 3), a festések száma:</p><p class="eq">(k − 1)ⁿ + (−1)ⁿ · (k − 1)</p><p>n = 4, k = 3 esetén 2⁴ + 2 = 18. n = 4, k = 4 esetén 3⁴ + 3 = 84.</p></div></details>
+<details class="adv"><summary><span>Szitaformula három halmazra</span></summary><div><p class="eq">|A∪B∪C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|</p><p>Például 1-től 60-ig a 2-vel, 3-mal vagy 5-tel osztható számok száma: 30 + 20 + 12 − 10 − 6 − 4 + 2 = 44.</p></div></details>
+</section>
+
+<section class="lesson" id="peldak">
+<div class="kicker"><i></i>6. fejezet</div><h2>Mintapéldák</h2>
+<p class="lead">Olvasd el a feladatot, próbáld meg papíron, és csak utána nyisd ki a megoldást. Több példa egy-egy friss érettségi feladattípust követ, saját szöveggel.</p>
+{{EXAMPLES}}
+</section>
+
+<section class="lesson" id="hibak">
+<div class="kicker"><i></i>7. fejezet</div><h2>Hibakereső</h2>
+<p class="lead">Hét „diákmegoldás”, mindegyik meggyőzőnek hangzik. Keresd meg azt a sort, ahol először elromlik.</p>
+{{BUGS}}
+</section>
+
+<section class="lesson" id="gyakorlas">
+<div class="kicker"><i></i>8. fejezet</div><h2>Feladatgyűjtemény</h2>
+<p class="lead">Harminc feladat négy csoportban. A tippek egymásra épülnek: annyit kérj, amennyi kell. Ha egy tipikus hibát követsz el, megmondom, mi volt a baj.</p>
+<div class="filters row" id="filters"></div><p class="msg" id="pracScore"></p>
+{{PRACTICE}}
+</section>
+
+<section class="lesson" id="proba">
+<div class="kicker"><i></i>9. fejezet</div><h2>Tudáspróba</h2>
+<p class="lead">12 kérdés, kérdésenként 1 pont, nagyjából 15 perc. Segítség nélkül dolgozz. A végén megmutatom, melyik készséget érdemes még gyakorolni.</p>
+<form class="quiz" id="quiz" autocomplete="off">{{QUIZ}}<div class="row"><button class="btn primary">Kiértékelés</button><button type="button" class="btn" id="quizReset">Újrakezdés</button></div></form>
+<div id="quizResult" aria-live="polite"></div>
+<div class="note"><h4>Hogy tartósan megmaradjon</h4><p>Néhány nap múlva töltsd ki újra a tudáspróbát, és oldj meg a gyűjteményből vegyesen öt olyan feladatot, amelyet még nem láttál. A szétosztott, kevert gyakorlás többet ér, mint egyszerre sok egyforma feladat.</p></div>
+</section>
+
+<footer>Matematikafüzet · Kombinatorika 1. modul: rendszerezett számolás. A középszintű követelmények 1.3 pontjához készült; az „Emelt szint” jelölésű, lenyitható részek kihagyhatók. Internet nélkül is működik; a haladásodat ez a böngésző őrzi meg.</footer>
+</main></div></div>
